@@ -1,0 +1,15 @@
+{
+"affirm":["yes", "yes please", "sure", "okay", "ok go ahead", "yeah sounds good", "that works", "of course", "definitely", "alright fine", "yep", "sounds useful", "yes that would help", "go on", "haan ji", "great let's do it", "confirm it", "i can do that", "excellent", "awesome", "perfect", "great", "i am interested", "yes i am interested"],
+"deny":["no", "nope", "not really", "i don't think so", "no that does not work", "no thank you", "not this week", "i can't", "no it is not", "that won't work"],
+"price":["how much does it cost", "what is the price", "it is too expensive", "i can't afford it", "what are the charges", "is it free", "that sounds costly", "what do you charge", "we have no budget", "any discount"],
+"busy":["i am busy", "call me later", "i am in a meeting", "not a good time", "i am driving", "can you call tomorrow", "i have no time right now", "ring me back in the evening", "busy at the moment"],
+"not_interested":["not interested", "i am not interested", "we do not need this", "don't want it", "no need for that", "this is not for us", "i will pass", "not looking for anything"],
+"competitor":["we already use another tool", "i already have a provider", "we are with another company", "we use something else", "i already bought from someone else", "our current vendor is fine", "we have a system already"],
+"email":["send me an email", "mail me the details", "can you email it", "send the information", "share it on whatsapp", "just send a brochure", "send me something in writing"],
+"info":["who is this", "what is this about", "why are you calling", "tell me more", "what do you do", "can you explain", "which company", "what exactly is it", "how does it work"],
+"robot":["are you a robot", "are you a real person", "is this an ai", "am i talking to a human", "is this a recording", "are you a bot", "you sound like a machine"],
+"human":["i want to talk to a human", "transfer me to a person", "let me speak to your manager", "connect me to a real agent", "give me a human"],
+"opt_out":["stop calling me", "do not call again", "remove my number", "take me off your list", "never call this number", "unsubscribe me", "don't contact me again"],
+"goodbye":["bye", "goodbye", "talk to you later bye", "have a good day bye", "ok bye", "i am hanging up"],
+"detail":["we use excel sheets", "we write it in a notebook", "mostly whatsapp and memory", "looking for a two bedroom near the metro", "the speed drops in the evening", "it has been slow lately", "three bhk in whitefield", "we have a team of five", "my son streams a lot", "i was not aware of that"]
+}

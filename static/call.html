@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><link rel="icon" href="data:,">
+<title>Incoming AI call</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<main class="phone">
+  <h1 id="who">Connecting</h1>
+  <p class="lead" id="status" role="status">Please wait.</p>
+  <div class="radar ringing" id="radar" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+  <div id="log" aria-live="polite"></div>
+  <div class="row" id="ringing" hidden><button id="accept" class="go">Accept</button><button id="decline" class="go end">Decline</button></div>
+  <div id="talk" hidden>
+    <div class="row"><button id="mic">Speak</button><button id="hang" class="go end">End call</button></div>
+    <form id="form"><input id="text" maxlength="300" placeholder="Or type your reply" aria-label="Your reply" autocomplete="off"><button>Send</button></form>
+  </div>
+  <p class="fine">You are talking to an AI, not a person. What you say is saved as text and the sender can read it. Your browser's speech service turns your voice into text.</p>
+</main>
+<script src="/static/call.js"></script>
+</body>
+</html>

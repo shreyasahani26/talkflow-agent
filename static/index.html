@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>VoxDesk: AI calling agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 28 20" aria-hidden="true"><path d="M2 8v4M8 4v12M14 1v18M20 5v10M26 8v4"/></svg>VoxDesk</div>
+  <nav role="tablist" aria-label="Sections">
+    <button role="tab" data-view="console" aria-selected="true">Live call</button>
+    <button role="tab" data-view="invite" aria-selected="false">Free call link</button>
+    <button role="tab" data-view="analytics" aria-selected="false">Analytics</button>
+    <button role="tab" data-view="history" aria-selected="false">Call history</button>
+    <button role="tab" data-view="scripts" aria-selected="false">Scripts</button>
+    <button role="tab" data-view="phone" aria-selected="false">Paid phone</button>
+  </nav>
+  <div class="status"><span id="engine">Loading</span><span id="socket" class="dot" title="Live updates"></span></div>
+</header>
+
+<main>
+  <section id="console" class="view">
+    <div class="stagebar">
+      <label class="pick">Call script <select id="script"></select></label>
+      <div class="seg" role="group" aria-label="Agent voice"><button type="button" data-voice="female" aria-pressed="true">Female: Asha</button><button type="button" data-voice="male" aria-pressed="false">Male: Arjun</button></div>
+      <label class="pick">Browser voice <select id="voice"></select></label>
+      <ol id="pipeline" aria-label="Call progress"></ol>
+    </div>
+    <div class="deck">
+      <div class="line panel">
+        <div class="callhead">
+          <div id="orb" aria-hidden="true">A</div>
+          <div class="who"><h1 id="who">Ready to call</h1><p id="goal"></p></div>
+          <time id="timer">00:00</time>
+        </div>
+        <canvas id="wave" aria-hidden="true"></canvas>
+        <p id="voicestate" aria-live="polite">Press Start call and you play the customer.</p>
+        <div id="transcript" aria-live="polite"></div>
+        <div id="summary" hidden></div>
+        <label class="check"><input type="checkbox" id="handsfree"> Hands-free: the mic opens after the agent finishes, like a real call</label>
+        <div id="chips"></div>
+        <form id="sayform">
+          <button type="button" id="mic" disabled>Speak</button>
+          <input id="say" maxlength="300" placeholder="Or type what the customer says" aria-label="Customer reply" disabled autocomplete="off">
+          <button type="submit" id="send" disabled>Send</button>
+          <button type="button" id="start" class="go">Start call</button>
+        </form>
+        <p class="fine">Demo calls are visible to all visitors. Don't enter personal details.</p>
+      </div>
+      <aside class="panel intel">
+        <h2>Lead score</h2>
+        <div class="gauge"><svg viewBox="0 0 200 112" aria-hidden="true"><path class="track" d="M14 100a86 86 0 0 1 172 0"/><path id="arc" d="M14 100a86 86 0 0 1 172 0" pathLength="100"/></svg><output id="score">--</output></div>
+        <h2>Caller mood</h2>
+        <svg id="mood" viewBox="0 0 240 70" preserveAspectRatio="none" role="img" aria-label="Sentiment per caller turn"></svg>
+        <dl>
+          <div><dt>Intent heard</dt><dd id="intent">None yet</dd></div>
+          <div><dt>Confidence</dt><dd id="conf">None yet</dd></div>
+          <div><dt>Reply time</dt><dd id="latency">None yet</dd></div>
+          <div><dt>Outcome</dt><dd id="outcome">Not started</dd></div>
+        </dl>
+        <h2>Objections handled</h2>
+        <ul id="objections" class="tags"></ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="invite" class="view" hidden>
+    <h1>Call anyone for free over the internet</h1>
+    <p class="lead">Create a link and send it. The other person taps Accept and talks to your agent, from any country.</p>
+    <p id="localwarn" class="warn" hidden>This link only works on this computer. Deploy to Render and use your onrender.com address to call other people.</p>
+    <div class="split">
+      <form id="inviteform" class="panel">
+        <label>Script <select id="invscript"></select></label>
+        <label>Agent voice <select id="invvoice"><option value="female">Female: Asha</option><option value="male">Male: Arjun</option></select></label>
+        <label>Their WhatsApp number, optional <input id="wa" inputmode="tel" placeholder="+91 and number"></label>
+        <button class="go">Create call link</button>
+        <div id="share" hidden>
+          <input id="link" readonly aria-label="Call link">
+          <div class="row"><button type="button" id="copy">Copy link</button><a id="whatsapp" class="btn" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+        </div>
+        <p id="invmsg" role="status"></p>
+      </form>
+      <div class="panel monitor">
+        <div class="radar" id="radar" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+        <h2 id="monstate" aria-live="polite">No call yet</h2>
+        <div id="monitor"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="analytics" class="view" hidden>
+    <h1>Analytics</h1><p id="samplenote" class="fine"></p>
+    <div class="kpis" id="kpis"></div>
+    <div class="charts">
+      <div class="panel wide"><h2>Calls in the last 7 days</h2><div id="volume"></div></div>
+      <div class="panel"><h2>Goal reached by script</h2><div id="byscript"></div></div>
+      <div class="panel"><h2>How calls ended</h2><div id="outcomes"></div></div>
+      <div class="panel"><h2>Objections raised</h2><div id="objtypes"></div></div>
+    </div>
+  </section>
+
+  <section id="history" class="view" hidden>
+    <h1>Call history</h1>
+    <div class="tools"><input id="search" type="search" placeholder="Search transcripts" aria-label="Search transcripts"><select id="filter" aria-label="Filter by outcome"></select><button type="button" id="export">Export CSV</button></div>
+    <div class="split">
+      <div class="panel scroll"><table><thead><tr><th>When</th><th>Script</th><th>Outcome</th><th>Score</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div class="panel scroll" id="detail"><p class="fine">Select a call to read its transcript.</p></div>
+    </div>
+  </section>
+
+  <section id="scripts" class="view" hidden><h1>The five call scripts</h1><div id="scriptlist"></div></section>
+
+  <section id="phone" class="view" hidden>
+    <h1>Call a real phone</h1>
+    <p id="phonenote"></p>
+    <ul id="checklist" class="tags"></ul>
+    <form id="dialform" class="panel">
+      <label>Script <select id="dialscript"></select></label>
+      <label>Agent voice <select id="dialvoice"><option value="female">Female: Asha</option><option value="male">Male: Arjun</option></select></label>
+      <label>Phone number <span class="num"><select id="cc" aria-label="Country code"><option>+91</option><option>+1</option><option>+44</option><option>+61</option><option>+971</option><option>+65</option></select><input id="to" inputmode="numeric" placeholder="10 digit number" required></span></label>
+      <label>Admin token <input id="token" type="password" required></label>
+      <label class="check"><input id="consent" type="checkbox" required> This person agreed to receive an AI call.</label>
+      <button class="go">Place call</button>
+      <p id="dialmsg" role="status"></p>
+    </form>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

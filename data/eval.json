@@ -1,0 +1,13 @@
+[["yeah sure go ahead","affirm"],["okay that sounds fine","affirm"],["yes definitely","affirm"],
+["no i don't think that works","deny"],["nope not really","deny"],
+["what would this cost me","price"],["sounds too expensive for us","price"],["do you have any discount","price"],
+["i'm in a meeting right now","busy"],["please call me back tomorrow","busy"],["bad time i am driving","busy"],
+["sorry we are not interested","not_interested"],["we really don't need this","not_interested"],
+["we already have another provider","competitor"],["our team uses a different tool","competitor"],
+["can you send details on email","email"],["just mail me the brochure","email"],
+["why are you calling me","info"],["can you tell me more","info"],
+["wait are you a real human","robot"],["is this a bot","robot"],
+["put me through to a real person","human"],["i need to speak with a manager","human"],
+["please remove me from your list","opt_out"],["don't call me ever again","opt_out"],
+["okay bye now","goodbye"],
+["we keep everything in excel","detail"],["the internet is slow at night","detail"]]
